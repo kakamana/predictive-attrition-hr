@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attrition-risk"
+version = "0.1.0"
+description = "Predictive Attrition & Flight-Risk — IBM HR + O*NET + Cox + XGBoost + Fairness"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn>=1.4",
+  "xgboost>=2.0",
+  "lifelines>=0.29",
+  "matplotlib",
+  "seaborn",
+  "shap",
+  "fairlearn>=0.10",
+  "optuna",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "mlflow",
+  "joblib",
+  "pyarrow",
+  "openpyxl",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "httpx",
+  "ruff",
+  "jupyterlab",
+  "evidently",
+  "kaggle",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
